@@ -14,12 +14,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: python3 observe.py
+      - run: python3 coast.py
       - name: Record observation check and forecasts
         run: |
           git config user.name 'Shoreline Observatory'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add ledger.json
+          git add coast.json
           if ! git diff --cached --quiet; then
             git commit -m "Record daily NOAA check and forecast ledger"
             git push
